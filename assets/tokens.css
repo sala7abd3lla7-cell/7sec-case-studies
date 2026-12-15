@@ -1,0 +1,112 @@
+/* 7-SEC TEAM — design tokens. الألوان ثابتة من باليتة Volt Indigo. غيّري القيم هنا بس. */
+@font-face{font-family:"Chakra Petch";src:url("fonts/ChakraPetch-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url("fonts/ChakraPetch-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url("fonts/ChakraPetch-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url("fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Plex Arabic";src:url("fonts/IBMPlexSansArabic-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+
+:root{
+  /* ألوان ثابتة */
+  --indigo:#4338FF; --indigo-glow:#948DFF; --volt:#C8F135;
+  --ink:#0C0B26; --paper:#F6F7FC; --slate:#6A6E96;
+  --night:#17163F; --mist:#E9EBF7;
+
+  /* خطوط: الحروف اللاتينية جوه العربي بتاخد Chakra Petch تلقائيًا */
+  --f-ar:"Plex Arabic","Chakra Petch",system-ui,sans-serif;
+  --f-en:"Chakra Petch","Plex Arabic",system-ui,sans-serif;
+  --f-display:var(--f-ar);
+  --f-body:var(--f-ar);
+
+  /* تايبوجرافي — هيرو ضخم جدًا */
+  --fs-mega:clamp(3.25rem,1.2rem + 9.2vw,10.5rem);
+  --fs-display:clamp(2.75rem,1.6rem + 5.6vw,6.5rem);
+  --fs-h1:clamp(2.25rem,1.5rem + 3.4vw,4.5rem);
+  --fs-h2:clamp(1.9rem,1.3rem + 2.6vw,3.75rem);
+  --fs-h3:clamp(1.25rem,1.1rem + .8vw,1.75rem);
+  --fs-lead:clamp(1.125rem,1rem + .55vw,1.5rem);
+  --fs-body:clamp(1rem,.95rem + .25vw,1.125rem);
+  --fs-small:.875rem;
+  --fs-label:.75rem;
+  --lh-display:1.28; --lh-body:1.85; --lh-tight:1.15;
+  --measure:60ch;
+
+  /* مسافات (مقياس مبني على 7: 7 14 28 56 ...) */
+  --s-1:.4375rem; --s-2:.875rem; --s-3:1.3125rem; --s-4:1.75rem;
+  --s-5:3.5rem; --s-6:5.25rem; --s-7:7rem; --s-8:10.5rem;
+  --gutter:max(clamp(1.25rem,.5rem + 3.2vw,4rem),env(safe-area-inset-left),env(safe-area-inset-right));
+  --wrap:90rem;
+  --header-h:4.5rem;
+
+  /* راديوس: حواف حادة بقطع زاوي زي اللوجو، مش كبسولات */
+  --r-0:0; --r-1:.25rem; --r-2:.5rem; --r-cut:14px;
+
+  /* إيزينج ومدد — إيقاع 7 */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --ease-snap:cubic-bezier(.7,0,.1,1);
+  --dur-fast:210ms;      /* 3×70 */
+  --dur:700ms;           /* الأساس */
+  --dur-slow:1400ms;     /* 2×700 */
+  --stagger:70ms;
+  --counter-ms:7000ms;   /* عدّاد 7 ثواني */
+
+  --z-bg:-1; --z-header:50; --z-cursor:90; --z-modal:100;
+}
+
+/* الدارك افتراضي */
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --c-bg:#0C0B26; --c-surface:#17163F; --c-surface-2:#1F1E52;
+  --c-line:rgba(213,216,236,.14); --c-line-strong:rgba(213,216,236,.3);
+  --c-text:#F6F7FC; --c-text-2:#A9ABCF; --c-muted:#8F93BA;
+  --c-primary:#4338FF; --c-on-primary:#FFFFFF;
+  --c-accent:#948DFF;
+  --c-volt:#C8F135; --c-on-volt:#0C0B26;
+  --c-logo:url("assets/logo-dark.svg");
+  --c-shadow:0 30px 80px -30px rgba(0,0,0,.7);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --c-bg:#F6F7FC; --c-surface:#E9EBF7; --c-surface-2:#DDE0F3;
+  --c-line:#D5D8EC; --c-line-strong:#B9BEDD;
+  --c-text:#0C0B26; --c-text-2:#4A4E7A; --c-muted:#5E628A; /* كان #6A6E96 = 4.13:1 على surface الفاتح؛ دلوقتي 4.93 */
+  --c-primary:#4338FF; --c-on-primary:#FFFFFF;
+  --c-accent:#4338FF;
+  --c-volt:#6E8C00; --c-on-volt:#FFFFFF;
+  --c-logo:url("assets/logo-light.svg");
+  --c-shadow:0 30px 70px -30px rgba(67,56,255,.25);
+}
+
+/* English: Chakra Petch للعناوين */
+:lang(en){--f-display:var(--f-en);--f-body:var(--f-en);--lh-display:1.08;--lh-body:1.65;--measure:68ch}
+
+@media (prefers-reduced-motion:reduce){
+  :root{--dur:1ms;--dur-fast:1ms;--dur-slow:1ms;--stagger:0ms}
+}
+
+/* ===================================================================
+   توكنز إضافية — قيم كانت مكتوبة ثابتة (hardcoded) في base/home/pages/work.css
+   وبتتكرر، فاتحوّلت لتوكنز. القيم نفسها بالظبط (مفيش تغيير بصري).
+   =================================================================== */
+:root{
+  --r-cut-lg:28px;            /* قطع زاوية بلوك «الختام» .closing (pages.css) */
+  --r-card:16px;              /* راديوس صور الفريق .tm__ph (work.css) */
+  --tap:44px;                 /* أقل مساحة لمس: .chip/.nav a/.menu-btn (base.css) */
+  --btn-h:3.25rem;            /* ارتفاع الزر .btn */
+  --c-on-dark:#fff;           /* نص فوق خلفية إنديجو (.closing) */
+  --c-on-dark-2:rgba(255,255,255,.86);  /* نص ثانوي فوق إنديجو */
+  --c-error:#FF6B6B;          /* أخطاء الفورم (.fld.bad / .form__err) */
+  --logo-ratio:2171.7/354;    /* نسبة أبعاد اللوجو .brand__logo */
+  --logo-w:clamp(8.5rem,7rem + 4vw,11.5rem);  /* عرض اللوجو في الهيدر */
+  --reveal-y:28px;            /* إزاحة الظهور عند السكرول [data-reveal] */
+  --blur-header:14px;         /* blur الهيدر بعد السكرول */
+}
+/* نقاط التوقف (breakpoints) — الـmedia queries ما تقبلش var()، فهي موثّقة هنا كأرقام ثابتة:
+   --bp-mobile : 860px   (max-width:860px  → قائمة الموبايل + شبكة الفوتر + إلخ)
+   --bp-desktop: 861px   (min-width:861px  → زر الهيدر CTA)
+   --bp-rail   : 1100px  (max-width:1100px → إخفاء الـrail الجانبي)
+   --bp-xs     : 400px   (max-width:400px  → هيدر مضغوط)
+   --bp-sm     : 30rem / 40em  (steps / pages)
+   --bp-md     : 48em  (min-width → شبكة الفريق 3 أعمدة)
+   --bp-lg     : 64em / 63.99em (min/max → شبكة الفريق 6 أعمدة، الخبراء)
+*/
