@@ -237,3 +237,12 @@ section.s h2::before{content:"";width:.9rem;height:.9rem;background:var(--indigo
 @media(max-width:1000px) and (min-width:761px){
   .kpis--5{grid-template-columns:repeat(3,1fr)}
 }
+
+/* c01147 بند 17: أهداف لمس 44px وخط أوضح للهيدر */
+.hd a.brand{min-height:44px}
+.hd .brand .sub{font-size:11px}
+.nofield a{display:inline-flex;align-items:center;min-height:44px;padding-block:.6rem}
+
+.kpis>.kpi{min-width:0}
+.kpi .v,.kpi .from,.kpi .c{overflow-wrap:anywhere}
+.kpi .num,.kpi .c{white-space:normal;max-width:100%}
