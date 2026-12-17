@@ -79,6 +79,12 @@ section.s h2::before{content:"";width:.9rem;height:.9rem;background:var(--indigo
 .card img.lg{height:2.6rem;width:auto;max-width:6rem;object-fit:contain}
 .card h2{font-size:1.15rem;line-height:1.6;font-weight:700;margin-bottom:var(--s-2)}
 .card .hl{margin-top:auto;padding-top:var(--s-2);border-top:1px dashed var(--mist);font-weight:700;color:var(--ink)}
+.card .cl{font-size:var(--fs-small);line-height:1.8;color:var(--slate);margin-bottom:var(--s-2)}
+.card .hl .big{display:block;font-size:1.35rem;line-height:1.3}
+.card .hl .lab{font-size:var(--fs-small);font-weight:600;color:var(--slate)}
+.wm{display:inline-block;font-family:var(--f-en);font-weight:700;letter-spacing:.14em;color:var(--ink);border:1.5px solid var(--ink);padding:.3rem .7rem;font-size:.85rem;line-height:1.1;white-space:nowrap}
+.card .wm{font-size:.72rem;padding:.25rem .5rem}
+.kpi .v bdi{white-space:nowrap}
 .card .go{margin-top:var(--s-2);font-size:var(--fs-small);font-weight:700;color:var(--indigo)}
 
 @media(max-width:760px){
@@ -246,3 +252,6 @@ section.s h2::before{content:"";width:.9rem;height:.9rem;background:var(--indigo
 .kpis>.kpi{min-width:0}
 .kpi .v,.kpi .from,.kpi .c{overflow-wrap:anywhere}
 .kpi .num,.kpi .c{white-space:normal;max-width:100%}
+
+/* r1: نصوص الرسوم مقروءة على الموبايل (≈12px بعد التصغير) */
+@media (max-width:480px){.chart svg text{font-size:20px}}
