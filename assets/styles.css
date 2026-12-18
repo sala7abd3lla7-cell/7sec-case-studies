@@ -255,18 +255,17 @@ section.s h2::before{content:"";width:.9rem;height:.9rem;background:var(--indigo
 
 /* r1: نصوص الرسوم مقروءة على الموبايل (≈12px بعد التصغير) */
 @media (max-width:480px){.chart svg text{font-size:20px}}
-/* 22f667: شارة «نموذج تدريبي» (تتحكم فيها TRAINING_BADGE في build.py) */
-.card .trn{align-self:flex-start;margin-bottom:var(--s-2);font-size:.72rem;color:var(--slate);border:1px dashed var(--mist);padding:.05rem .55rem}
-.meta .trn-line{flex-basis:100%;margin:0;font-size:.78rem;color:var(--slate)}
-/* 22f667 جولة1: قواعد للمتاجر التدريبية بس (الكلاسات trn-m / trnc / pnote بتتحط في build.py للجداد فقط) */
+/* شبكة الكروت: صغيرين، كبير، وبعدها صغير+كبير بالتبادل */
 .meta.trn-m img.logo{height:38px;width:auto;max-width:96px;object-fit:contain}
 .meta.trn-m{font-size:14px}
-.card.trnc .top{align-items:flex-start}
-.card.trnc .tgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
-.card.trnc .tgs .trn{margin:0;align-self:auto}
-.card.trnc img.lg{height:42px;width:auto;max-width:96px;object-fit:contain;flex:none}
 .pnote{margin:var(--s-2) 0 0;font-size:.8rem;color:var(--slate)}
 @media (max-width:760px){.meta.trn-m{font-size:13px}}
+.cards{grid-template-columns:repeat(12,1fr);grid-auto-flow:row}
+.card.s6{grid-column:span 6}.card.s4{grid-column:span 4}.card.b8{grid-column:span 8}.card.b12{grid-column:span 12}
+.card.b8,.card.b12{border-color:var(--indigo)}
+.card.b8 .hl .big,.card.b12 .hl .big{font-size:2.4rem}
+.card.b12 h2,.card.b8 h2{font-size:1.4rem}
+@media (max-width:760px){.cards{grid-template-columns:1fr}.card.s6,.card.s4,.card.b8,.card.b12{grid-column:auto}.card.b8 .hl .big,.card.b12 .hl .big{font-size:2rem}}
 /* 820269: زرار زيارة المتجر */
 .visit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin:var(--s-3) 0 0}
 .visit .btn{min-height:48px;font-size:15px;padding:0 24px;white-space:nowrap}
