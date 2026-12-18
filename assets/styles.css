@@ -267,3 +267,7 @@ section.s h2::before{content:"";width:.9rem;height:.9rem;background:var(--indigo
 .card.trnc img.lg{height:42px;width:auto;max-width:96px;object-fit:contain;flex:none}
 .pnote{margin:var(--s-2) 0 0;font-size:.8rem;color:var(--slate)}
 @media (max-width:760px){.meta.trn-m{font-size:13px}}
+/* 820269: زرار زيارة المتجر */
+.visit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin:var(--s-3) 0 0}
+.visit .btn{min-height:48px;font-size:15px;padding:0 24px;white-space:nowrap}
+.visit .vd{color:var(--slate);font-size:var(--fs-small);overflow-wrap:anywhere}
