@@ -1,0 +1,58 @@
+/* معرض آخر الدراسة — 7-SEC TEAM
+   بيعتمد على tokens.css (--indigo --mist --ink --slate --paper --s-* --gutter --f-en --r-0) — مفيش ألوان جديدة. */
+.gallery-sec{--g:var(--s-3);--max-h:44rem}
+.gallery{display:flex;flex-direction:column;gap:var(--g)}
+
+/* صف بارتفاع واحد: عرض كل صورة = نسبتها (--ar) فالصور بتحافظ على نسبها من غير قص.
+   --sum = مجموع النسب، --n = عدد الصور. max-inline-size بيحدّ ارتفاع الصف (--max-h) لما الصف فيه صورة أو اتنين بس. */
+.gallery__row{display:flex;gap:var(--g);align-items:flex-start;inline-size:100%;margin:0 auto;padding:0;list-style:none;
+  max-inline-size:calc(var(--sum)*var(--max-h) + (var(--n) - 1)*var(--g))}
+.gallery__item{flex:var(--ar) 1 0;min-width:0;position:relative;list-style:none}
+.gallery__btn{display:block;position:relative;width:100%;padding:0;border:1px solid var(--mist);border-radius:var(--r-0);
+  background:#fff;cursor:zoom-in;font:inherit;color:inherit;line-height:0;overflow:hidden}
+.gallery__btn img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:top;
+  transition:transform var(--dur) var(--ease-out)}
+/* علامة التكبير: ركن مقصوص زي علامة العنوان */
+.gallery__btn::after{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:2.25rem;height:2.25rem;
+  background:var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") 35% 35%/1.1rem no-repeat;
+  clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%);opacity:0;transition:opacity var(--dur-fast)}
+[dir="rtl"] .gallery__btn::after{clip-path:polygon(0 0,100% 0,100% 100%,40% 100%,0 60%);background-position:65% 35%}
+.gallery__btn:hover::after,.gallery__btn:focus-visible::after{opacity:1}
+.gallery__btn:hover img{transform:scale(1.025)}
+.gallery__btn:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.gallery__count{display:none;margin-top:var(--s-1);font-family:var(--f-en);font-size:var(--fs-small);color:var(--slate);direction:ltr;text-align:center}
+
+/* موبايل: الصور فوق بعض بعرض كامل زي المرجع؛ الطويلة بحد أقصى للارتفاع */
+@media(max-width:760px){
+  .gallery-sec{--g:var(--s-2)}
+  .gallery__row{display:contents}
+  .gallery{gap:var(--s-2)}
+  .gallery__item{flex:none;width:100%}
+  .gallery__btn img{width:100%;height:auto;aspect-ratio:var(--ar)}
+  .gallery__item--tall .gallery__btn img{aspect-ratio:auto;max-height:520px;object-fit:cover;object-position:top}
+}
+@media(prefers-reduced-motion:reduce){.gallery__btn img{transition:none}}
+
+/* لايت بوكس */
+.lb{position:fixed;inset:0;z-index:var(--z-modal);display:none;align-items:center;justify-content:center;
+  background:rgba(12,11,38,.92);padding:var(--s-5) var(--s-3) var(--s-4)}
+.lb.is-open{display:flex}
+.lb__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s-2);max-width:100%;max-height:100%;min-height:0}
+.lb__img{display:block;max-width:100%;max-height:calc(100vh - 11rem);width:auto;height:auto;object-fit:contain;border:1px solid var(--c-line-strong);background:#fff}
+.lb__cap{color:var(--paper);font-size:var(--fs-small);text-align:center;max-width:60ch}
+.lb button{font:inherit;border:0;cursor:pointer;color:#fff;background:var(--indigo);width:2.75rem;height:2.75rem;display:grid;place-items:center;padding:0}
+.lb button:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+.lb__close{position:absolute;top:var(--s-2);inset-inline-end:var(--s-2)}
+.lb__prev,.lb__next{position:absolute;top:50%;translate:0 -50%}
+.lb__prev{inset-inline-start:var(--s-2)}
+.lb__next{inset-inline-end:var(--s-2)}
+.lb__n{position:absolute;top:var(--s-3);inset-inline-start:var(--s-3);color:var(--paper);font-family:var(--f-en);direction:ltr}
+.lb[data-single] .lb__prev,.lb[data-single] .lb__next,.lb[data-single] .lb__n{display:none}
+body.lb-lock{overflow:hidden}
+@media(max-width:760px){
+  .lb{padding:4rem var(--s-1) 5rem;background:rgba(12,11,38,.96)}
+  .lb__img{max-height:calc(100vh - 10rem)}
+  .lb__prev,.lb__next{top:auto;bottom:var(--s-2);translate:none}
+  .lb__prev{inset-inline-start:22%}
+  .lb__next{inset-inline-end:22%}
+}
